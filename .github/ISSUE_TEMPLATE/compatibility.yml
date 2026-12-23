@@ -1,0 +1,43 @@
+name: Share a compatibility result
+description: Record which Windows and Desktop combination worked or reached limited mode.
+title: "[Compatibility] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share only an observation you have already made. You do not need to send a prompt, make an online check or attach a screenshot. This issue is public. Never include credentials, raw logs, paths or identifiers.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions and channel
+      description: Include bridge, Windows, Node.js, Desktop and T3 Code versions plus Stable or Development.
+    validations:
+      required: true
+  - type: dropdown
+    id: method
+    attributes:
+      label: Installation method
+      options:
+        - Setup.exe
+        - Windows x64 ZIP
+        - Launcher update
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: What did the local compatibility check show?
+      options:
+        - Verified runtime
+        - Limited mode
+        - Could not start the provider
+        - Did not run the check
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: How far did you get?
+      description: Which steps worked? What changed after an update? Distinguish a local check from using a model.
+    validations:
+      required: true

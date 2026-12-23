@@ -1,62 +1,137 @@
+![ExtraHighEffort Labs presents ZCode ACP](assets/launch/banner.png)
+
 # ZCode ACP
 
-Use a **Z.ai Individual Coding Plan** in T3 Code through your signed-in ZCode Desktop installation. The bridge runs locally on Windows x64.
+Use your **Z.ai Individual Coding Plan** in T3 Code on Windows x64. ZCode Desktop runs the coding agent. This local adapter connects it to T3 Code through the Agent Client Protocol (ACP). Z.ai runs the models remotely.
 
-[Download the latest release](https://github.com/ExtraHighEffort-Labs/zcode-acp/releases/latest) · [Report a problem](https://github.com/ExtraHighEffort-Labs/zcode-acp/issues/new/choose) · [Release notes](CHANGELOG.md)
+**[Get Windows Setup on GitHub Releases](https://github.com/ExtraHighEffort-Labs/zcode-acp/releases/latest)** · [Install](#install) · [Compatibility](#compatibility) · [Updates](#updates-and-rollback) · [Help and FAQ](HELP.md) · [Privacy](SECURITY.md) · [Release notes](CHANGELOG.md)
+
+This guide covers **v0.1.3**. Check the release tag before downloading. If a different version is listed, use its matching files and instructions. Setup is **unsigned**. Verify your download before running it.
+
+> Z.ai [lists ZCode](https://docs.z.ai/devpack/tool/others) as supported. Coverage of this independent editor integration is unconfirmed. Review [plan terms](https://docs.z.ai/legal-agreement/subscription-terms) and check with Z.ai if unsure. Unsupported use can restrict plan benefits. Model requests use your plan allowance.
+
+## Which download do I need?
+
+| Release asset | Purpose |
+| --- | --- |
+| **`zcode-acp-0.1.3-win32-x64-Setup.exe`** | Recommended guided installer. It checks prerequisites and shows two values to copy. |
+| `zcode-acp-0.1.3-win32-x64.zip` | [Manual installation](#manual-installation) of the compiled adapter and runtime packages. |
+| Matching `.sha256` file | Save the checksum for the exact Setup or ZIP you chose. |
+| GitHub’s generated **Source code** ZIP or tar.gz | Archives of public documentation, artwork and notices. Neither installs the bridge. |
 
 ## Install
 
-1. Install [Node.js 24 or later](https://nodejs.org/en/download) for Windows x64, [ZCode Desktop](https://zcode.z.ai/en) and [T3 Code](https://github.com/pingdotgg/t3code). In ZCode Desktop sign in with OAuth and select your individual Z.ai plan.
-2. Download the **Setup.exe** asset and its matching **.sha256** file from Releases. Check the checksum as described below. This build is unsigned. Follow your organization's software policy if Windows warns about an unknown publisher.
-3. Run Setup. It checks your local installation. **Verify online** optionally contacts Z.ai to check the plan and allowance. Choose **Stable**, then click **Install ZCode ACP**. Use the two copy buttons on the next screen.
-4. In T3 Code open **Settings → Providers → Add provider → Show more → Local ACP command**. Use the command path and the single argument exactly as shown. Leave the environment empty. Name the provider **ZCode ACP**. See the [T3 provider guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-acp.md).
-5. Start a new thread with the provider. Run `/compatibility` and `/diagnose` first. Try your first prompt in a disposable project with **Ask before changes** enabled. Model prompts and worker requests consume plan allowance.
+### 1. Prepare your PC
 
-The installer is per-user. The versioned Windows ZIP includes the compiled bridge and its dependencies for manual installation. GitHub’s automatically generated source archives contain only this distribution repository.
+Install [Node.js 24 or later](https://nodejs.org/en/download) for Windows x64, [ZCode Desktop](https://zcode.z.ai/en) and [T3 Code](https://github.com/pingdotgg/t3code) under the same Windows account. Run T3 Code locally on that PC. In Desktop, sign in to Z.ai through OAuth and select **Individual Coding Plan**.
 
-### Manual installation and verification
+### Verify your download
 
-Download the ZIP and the matching checksum into a new folder. To check an installer instead, set `$file` to its exact file name and run the first three lines. Compare against the release page before running anything.
+Save Setup and its `.sha256` file together. Open PowerShell there. For the ZIP, replace the file assignment with `$file = "zcode-acp-0.1.3-win32-x64.zip"`. Run the entire block.
 
 ```powershell
-$file = "zcode-acp-0.1.2-win32-x64.zip"
-$expected = (Get-Content -Raw "$file.sha256").Split(" ")[0]
-if ((Get-FileHash $file -Algorithm SHA256).Hash -ne $expected) { throw "Checksum mismatch" }
-Expand-Archive -LiteralPath $file -DestinationPath .
-node.exe ".\zcode-acp-0.1.2-win32-x64\install.mjs" stable
+& {
+  $file = "zcode-acp-0.1.3-win32-x64-Setup.exe"
+  $expected = (Get-Content -LiteralPath "$file.sha256" -Raw -ErrorAction Stop).Trim().Split(" ")[0]
+  $actual = (Get-FileHash -LiteralPath $file -Algorithm SHA256 -ErrorAction Stop).Hash
+  if ($expected -notmatch '^[0-9a-f]{64}$' -or $actual -ne $expected) {
+    throw "Checksum mismatch"
+  }
+  "SHA-256 matches"
+}
 ```
 
-### Updates and rollback
+Stop on any error. Compare against the hash on the release page. A checksum tests file integrity. It cannot verify publisher identity. Follow your organization’s software policy if Windows warns about an unknown publisher.
 
-Opt in during setup to check for a newer stable GitHub release on provider startup at most once per day. The update runs in the background. It checks the published asset hashes, the release version, the package contents and ACP startup. Restart the provider to use a successful update. A failed startup restores the previous selection. You can also use PowerShell.
+### 2. Run Setup
+
+Open the verified Setup file. It checks Node, Desktop and sign-in locally. **Verify online** is optional and contacts Z.ai to check plan access and allowance. Choose **Stable**, review the automatic update option and click **Install ZCode ACP**.
+
+![ZCode ACP Setup showing the three local checks, channel selector and update option](assets/launch/setup.png)
+
+*Captured with a synthetic test profile. The sign-in check is local.*
+
+Keep the last screen open for the **Command** and **Argument** copy buttons.
+
+### 3. Add the provider to T3 Code
+
+Open **Settings → Providers → Add provider → Show more → Local ACP command**. This uses the installed launcher directly. See [T3’s ACP guide](https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/providers-acp.md).
+
+| T3 Code field | What to enter |
+| --- | --- |
+| **Executable** | Paste Setup’s **Command**, the full path to `node.exe`. |
+| **Arguments → Add argument** | Paste the entire **Argument** path to `launch.mjs` as **one row**. Keep spaces. Leave out quotes and shell variables. |
+| **Variables** (environment) | Leave empty. Never paste credentials or API keys. |
+
+Choose **Next**, set **Label** to **ZCode ACP** and select **Add instance**.
+
+### 4. Check the connection
+
+Open a new thread with the provider in a disposable project. Set [T3’s permissions](https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/permission-modes.md) to **Supervised** and choose **Ask before changes** in the bridge. A more permissive client setting can approve requests automatically.
+
+Run `/compatibility` and `/diagnose` separately. Check the runtime, sign-in and model list. “Not started” can be normal before a first model request. Local diagnostics cannot establish online entitlement.
+
+## Usage and billing
+
+- `/budget 10` allows ten more model authorizations in this thread. Check the balance with `/budget`. One prompt can trigger several calls through tool follow-ups, workers, retries or compaction. Failed attempts can count.
+- Z.ai calculates actual allowance independently. `/quota` contacts Z.ai. The adapter has no pay-as-you-go API key fallback. Separate tools may have their own costs.
+- Inspect routing with `/routing` and optional project memory with `/memory`. After a disconnect, check `/journal`, `/recover` and actual files before repeating any action.
+
+## Compatibility
+
+| Component | v0.1.3 |
+| --- | --- |
+| Windows | x64, per-user installation and x64 Node.js 24 or later. |
+| ZCode Desktop | Advanced controls require the exact verified Windows x64 **4.2.0** CLI build. Version number alone is insufficient. |
+| Other Desktop builds | A recognized catalog may permit **limited mode**. Advanced worker controls, automatic verification and replay protection are unavailable. Background work may use additional requests. An unrecognized catalog can block startup. |
+| Account | Desktop OAuth and an eligible individual plan. The bridge recognizes Lite, Pro and Max quota responses. Generation requires verifiable entitlement and available allowance. |
+| Models | GLM-5.4, GLM-5.3 and GLM-5.3-Flash, subject to Desktop’s catalog and plan access. |
+| T3 Code | Local ACP command. Supports ACP v1 and v2 preview initialization. Client features vary by version. |
+
+Rerun `/compatibility` after Desktop updates. Only pin project notes you can send to Z.ai. Applying notes to prompts requires a verified runtime.
+
+## Manual installation
+
+Verify the Windows ZIP with its own checksum. In a fresh folder containing the ZIP, run this block in PowerShell.
+
+```powershell
+& {
+  Expand-Archive -LiteralPath "zcode-acp-0.1.3-win32-x64.zip" -DestinationPath . -ErrorAction Stop
+  node.exe ".\zcode-acp-0.1.3-win32-x64\install.mjs" stable
+}
+```
+
+Use `commandPath` as **Executable** and the single `commandArgs` value as the argument. JSON escapes backslashes. Use literal paths with single backslashes in [T3 Code](#3-add-the-provider-to-t3-code).
+
+## Updates and rollback
+
+If upgrading from v0.1.2, run the verified new Setup or ZIP installer for the same channel. Keep your profile folders. You can also use the existing launcher to fetch a newer published stable release. If the v0.1.2 updater cannot extract an archive in a temporary folder with non-ASCII characters, run the verified new Setup manually for the same channel. Upgrade v0.1.1 manually once. Restart the provider and check `--version` after updating.
+
+Automatic updates are opt-in. At provider startup, the launcher can check GitHub at most once per day per channel. It verifies the release files and checks ACP startup before accepting an update. A failed startup check leaves the previous selection available. Stable and Development have separate histories but share the Desktop account and allowance.
+
+Set this PowerShell variable first. Replace `stable` with `development` for a second installation.
 
 ```powershell
 $launcher = "$HOME\.zcode-acp\installs\stable\launch.mjs"
-node.exe $launcher --check-update
-node.exe $launcher --update
-node.exe $launcher --auto-update off
-node.exe $launcher --rollback
 ```
 
-Run only the command you need. Use `--auto-update on` to re-enable automatic updates. Rollback needs a previous build in that channel. It pauses automatic updates and changes the selected code only. It does not restore project files or databases.
-
-### Compatibility
-
-| Component | Support |
+| Goal | Run just this command |
 | --- | --- |
-| Host | Windows x64 with Node.js 24 or later |
-| ZCode Desktop | 4.2.0 Windows x64 with verified CLI fingerprint |
-| Other Desktop builds | Limited mode when the official model catalog is compatible. Advanced controls stay disabled until verified. |
-| Account | Z.ai Individual Coding Plan with Desktop OAuth |
-| T3 Code | Local ACP command, ACP v1 and v2 initialization tested |
+| Check installed version | `node.exe $launcher --version` |
+| Check without installing | `node.exe $launcher --check-update` |
+| Install a newer release | `node.exe $launcher --update` |
+| Enable daily checks and installation | `node.exe $launcher --auto-update on` |
+| Disable automatic updates | `node.exe $launcher --auto-update off` |
+| Return to the previous installed build | `node.exe $launcher --rollback` |
 
-After updating Desktop, run `/compatibility` again. If the catalog or account cannot be verified, the provider stops. In limited mode, avoid relying on advanced worker restrictions, automatic verification or replay protection. Use the standard approval prompts.
+Rollback needs a previous build in that channel. It pauses automatic updates and switches code only. It cannot undo edits or restore a database. See [removal and local data](SECURITY.md#remove-local-data).
 
 ## Troubleshooting and feedback
 
-- `/budget 10` sets a conversation request limit. Local limits are separate from actual Z.ai credits.
-- `/journal` shows recent operations. Check actual files or external effects after a disconnect before allowing a repeat.
-- `/support preview` shows the local support report. `/support` saves JSON locally. Review it before attaching it to an issue. Use `node.exe $launcher --doctor` or `node.exe $launcher --support` for command-line diagnostics.
-- Use the [public issue form](https://github.com/ExtraHighEffort-Labs/zcode-acp/issues/new/choose) for reproducible defects. Keep private projects, credentials, account details and raw logs out of public issues. See [security and privacy](SECURITY.md).
+If Desktop is missing, install it for the current user and try again. A first install has no rollback target. Check a working installation with `node.exe $launcher --doctor`. Use `/support preview` to inspect a local report before sharing anything.
 
-This independent distribution includes software derived from [ZCode ACP Server](https://github.com/william0wang/zcode-acp). See [NOTICE](NOTICE) and [LICENSE](LICENSE).
+See [troubleshooting](HELP.md) first. For ordinary problems, use the [public issue forms](https://github.com/ExtraHighEffort-Labs/zcode-acp/issues/new/choose). Keep secrets out of public issues. [Report vulnerabilities privately](SECURITY.md#report-a-security-concern).
+
+## Credits and distribution
+
+ExtraHighEffort Labs distributes compiled Windows builds separately from the private development repository. This independent project derives from [ZCode ACP Server](https://github.com/william0wang/zcode-acp). See the [Apache 2.0 license](LICENSE), [upstream attribution and changes](NOTICE) and [audio attribution](assets/licenses/deepseek-harness-acp.txt). ZCode Desktop and its models are supplied separately.

@@ -1,39 +1,57 @@
 name: Report a problem
-description: Help reproduce a ZCode ACP issue without sharing private data.
+description: Help reproduce a setup, update or provider failure.
 title: "[Bug] "
 body:
   - type: markdown
     attributes:
-      value: This is public. Remove account names, project information, credentials, screenshots with personal details and raw logs. Security problems should be reported privately.
-  - type: input
-    id: version
+      value: |
+        **This issue is public.** Use a disposable project and remove personal paths, private code, account details and raw logs. For a suspected vulnerability, [report privately](https://github.com/ExtraHighEffort-Labs/zcode-acp/security/advisories/new) instead.
+  - type: dropdown
+    id: stage
     attributes:
-      label: Bridge and Desktop versions
-      description: Include the result of /compatibility and your T3 Code version.
+      label: Where did it fail?
+      options:
+        - Download or checksum
+        - Windows Setup or manual install
+        - Desktop sign-in or compatibility
+        - T3 Code provider setup
+        - Model or tool behavior
+        - Permissions or interrupted work
+        - Update or rollback
+        - Other
     validations:
       required: true
-  - type: dropdown
-    id: category
+  - type: input
+    id: versions
     attributes:
-      label: Affected area
-      options:
-        - Installation or update
-        - Login or startup
-        - Permissions or interrupted work
-        - Model or tool behavior
-        - Other
+      label: Versions and channel
+      description: Include ZCode ACP, Windows, Node.js, Desktop and T3 Code versions plus Stable or Development. Use unknown for anything you cannot check.
+      placeholder: "0.1.3, Windows 11 x64, Node 24, Desktop 4.2.0, T3 version unknown, Stable"
     validations:
       required: true
   - type: textarea
     id: reproduce
     attributes:
-      label: Steps on a disposable project
-      description: What happened and what did you expect?
+      label: Steps to reproduce
+      description: Use a minimal example. Avoid repeating an action if it could cause another change or charge.
     validations:
       required: true
   - type: textarea
-    id: support
+    id: result
     attributes:
-      label: Optional reviewed support data
-      description: Run /support preview and paste only details you are comfortable publishing.
-      render: json
+      label: Expected and actual behavior
+      description: Include a short, redacted error message if useful.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Optional diagnostic details
+      description: If available, use /support preview. Paste only the relevant version numbers, status or error categories you have reviewed.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public information
+      options:
+        - label: I removed credentials, account identifiers, private paths and sensitive project information.
+          required: true

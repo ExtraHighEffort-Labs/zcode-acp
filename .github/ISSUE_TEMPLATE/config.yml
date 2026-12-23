@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Read setup help and the FAQ
+    url: https://github.com/ExtraHighEffort-Labs/zcode-acp/blob/prod/HELP.md
+    about: Check install steps, recovery and local diagnostics.
+  - name: Report a security concern privately
+    url: https://github.com/ExtraHighEffort-Labs/zcode-acp/security/advisories/new
+    about: Sign in to GitHub to contact maintainers privately. Never attach credentials or raw logs.

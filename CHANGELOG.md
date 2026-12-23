@@ -2,7 +2,7 @@
 
 ## 0.1.3
 
-[Windows release and checksums](https://github.com/ExtraHighEffort-Labs/zcode-acp/releases/tag/v0.1.3)
+[Install and verify](README.md#install) · [Upgrade or roll back](README.md#updates-and-rollback) · [Compatibility](README.md#compatibility) · [Private security reporting](SECURITY.md#report-a-security-concern)
 
 - Complete local commands in T3 Code without leaving a thread stuck on Working.
 - Detect Desktop account changes even when file timestamps stay the same. Block updates when TLS verification is disabled.
@@ -16,13 +16,23 @@ The Windows x64 installer is unsigned. Download the matching SHA-256 file and co
 
 ## 0.1.2
 
-First public Windows x64 distribution.
+[Windows release](https://github.com/ExtraHighEffort-Labs/zcode-acp/releases/tag/v0.1.2) · [Installation and checksums](README.md#install) · [Compatibility](README.md#compatibility) · [Help](HELP.md)
 
-- Two-step Windows installer with local checks, keyboard controls, reduced motion and copy buttons for T3 Code.
-- Optional daily update checks, verified downloads and rollback on startup failure.
-- Tested Desktop compatibility matrix and limited-mode warnings.
-- Local support reports with a preview before sharing.
-- Separate stable and development channels, opt-in project memory, model routing, request limits and interrupted-action recovery.
-- The launcher checks SQLite transaction support before starting a session.
+First public Windows x64 distribution. Download **Setup.exe** and its matching checksum. The installer is unsigned. If you prefer PowerShell, use the versioned Windows ZIP and ZIP checksum. The GitHub source archives contain the public documentation and notices.
 
-This release requires Node.js 24+ and a Z.ai Individual Coding Plan. The Windows installer is unsigned.
+### Setup
+
+- Check Node.js, ZCode Desktop and sign-in locally, then copy the two fields for T3 Code. The installer supports keyboard navigation and reduced motion.
+- Choose separate Stable and Development installations. Both use the same Desktop sign-in.
+- Opt into daily background update checks. Each installation verifies the package and checks ACP startup. A failed startup check restores the previous selection.
+- Upgrading from 0.1.1 requires a manual install once. Restart the provider after updating.
+
+### In a thread
+
+- Set a local request budget, inspect routing, enable optional project memory or review interrupted actions.
+- Check the Desktop runtime and see a limited-mode warning on unverified builds.
+- Preview a support report before choosing what to share.
+
+### Requirements
+
+Windows x64, x64 Node.js 24 or newer, T3 Code and ZCode Desktop with a Z.ai Individual Coding Plan. The launcher checks SQLite transaction support before starting the agent. Advanced controls require the verified Desktop 4.2.0 runtime. Model requests use your plan allowance.
