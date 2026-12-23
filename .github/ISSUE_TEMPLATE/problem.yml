@@ -1,0 +1,39 @@
+name: Report a problem
+description: Help reproduce a ZCode ACP issue without sharing private data.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: This is public. Remove account names, project information, credentials, screenshots with personal details and raw logs. Security problems should be reported privately.
+  - type: input
+    id: version
+    attributes:
+      label: Bridge and Desktop versions
+      description: Include the result of /compatibility and your T3 Code version.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Affected area
+      options:
+        - Installation or update
+        - Login or startup
+        - Permissions or interrupted work
+        - Model or tool behavior
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps on a disposable project
+      description: What happened and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: support
+    attributes:
+      label: Optional reviewed support data
+      description: Run /support preview and paste only details you are comfortable publishing.
+      render: json

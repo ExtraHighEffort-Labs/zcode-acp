@@ -1,0 +1,18 @@
+ZCode ACP for the Z.ai Individual Coding Plan
+Copyright 2026 ExtraHighEffort
+
+This private fork includes ZCode ACP Server
+Copyright 2026 ZCode ACP Server Contributors
+https://github.com/william0wang/zcode-acp
+Version 0.118.5 at 832b8fcab6559cc67bf49fad34d679a805bbe90c
+
+The fork changes the launcher, account authentication, model routing, plan
+verification, session storage, permissions, context and tool loading,
+teamwork, shared task storage, package and tests.
+The original Apache License, Version 2.0 is included in LICENSE.
+ZCode Desktop and its models are supplied separately by their providers.
+The optional in-memory adapter targets the Apache-2.0 ZCode CLI shipped
+with ZCode Desktop 4.2.0. The CLI binary is not included in this fork.
+
+Local audio support adapts DeepSeek Harness ACP by ExtraHighEffort.
+The original MIT notice is in assets/licenses/deepseek-harness-acp.txt.
