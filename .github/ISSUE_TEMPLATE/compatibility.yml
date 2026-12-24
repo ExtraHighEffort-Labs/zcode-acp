@@ -10,7 +10,7 @@ body:
     id: versions
     attributes:
       label: Versions and channel
-      description: Include bridge, Windows, Node.js, Desktop and T3 Code versions plus Stable or Development.
+      description: Include bridge, Windows, Desktop and T3 Code versions plus Stable or Development. For Node.js, enter the version or “Included in ZCode”.
     validations:
       required: true
   - type: dropdown

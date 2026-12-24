@@ -4,7 +4,18 @@
 
 ## Before opening a thread
 
-If the installer completed, use PowerShell to check the Stable provider. These commands inspect your machine. They do not start a coding task.
+Pick the PowerShell block that matches Setup’s final screen. These checks run locally without starting a coding task. For Development, replace `stable` with `development`.
+
+**Only a Command** · Desktop’s runtime
+
+```powershell
+$launcher = "$HOME\.zcode-acp\installs\stable\zcode-acp.exe"
+& $launcher --version
+& $launcher --doctor
+& $launcher --compatibility
+```
+
+**Command and Argument** · Separate Node.js
 
 ```powershell
 $launcher = "$HOME\.zcode-acp\installs\stable\launch.mjs"
@@ -13,7 +24,7 @@ node.exe $launcher --doctor
 node.exe $launcher --compatibility
 ```
 
-If you installed Development, replace `stable` with `development`. If Setup showed only a **Command**, set `$launcher = "$HOME\.zcode-acp\installs\stable\zcode-acp.exe"` and replace `node.exe $launcher` with `& $launcher`. If Node is installed but missing from your PATH, use the absolute path from Setup with the PowerShell call operator, for example `& "C:\Program Files\nodejs\node.exe" $launcher --doctor`.
+If Node.js is missing from your PATH, use the full path from Setup, for example `& "C:\Program Files\nodejs\node.exe" $launcher --doctor`.
 
 ## Troubleshooting
 
@@ -24,7 +35,7 @@ If you installed Development, replace `stable` with `development`. If Setup show
 | v0.1.3 reported a missing model catalog or sign-in on a new PC | Install v0.1.4. Earlier versions looked in the wrong folder for official Desktop packages and expected a setting that a first Desktop 4.2 installation does not have. |
 | Setup cannot find ZCode Desktop | Install Desktop under the current Windows user, open it and sign in. The bridge needs the bundled CLI and model catalog. A separate CLI installation is insufficient. |
 | Setup cannot verify sign-in | In Desktop, select Z.ai, the Individual Coding Plan and OAuth. Setup checks only a Z.ai sign-in. See the [BigModel preview](README.md#bigmodel-preview) for that account. Recheck with `--doctor`. **Verify online** makes a separate request to Z.ai. Never paste an API key into T3 to fix a login error. |
-| T3 cannot launch the provider | Check that T3 runs under the same user. Run `node.exe $launcher --print-config`. Use the executable path, then the launcher path as one separate argument if one is printed. A path containing spaces stays in one field. |
+| T3 cannot launch the provider | Check that T3 runs under the same user. Run the matching command from above with `--print-config` instead of `--version`. Use the executable path, then the launcher path as one separate argument if one is printed. A path containing spaces stays in one field. |
 | Desktop says 4.2.0 but the bridge reports limited mode | The bridge checks the bundled CLI fingerprint. Run `/compatibility`. Keep standard approval prompts and review interrupted work by hand. After a Desktop update, a copy saved by v0.1.4 can keep the full controls. See [compatibility](README.md#compatibility). Share the version and status in a compatibility report. |
 | A model is missing | Compare `--doctor` with the [supported list](README.md#compatibility). The bridge only offers permitted models present in the installed catalog. |
 | A request is blocked | Run `/budget` to check the local balance. Run `/quota` to check Z.ai online. If provider allowance is exhausted, wait for the provider’s reset. Raising a local limit cannot restore plan allowance. |
@@ -77,8 +88,8 @@ Preserve `%USERPROFILE%\.zcode-acp\individual` and `individual-development` (and
 
 ## Report a problem
 
-1. Try reproducing the behavior in a disposable folder. Record the bridge, Desktop, Node and T3 Code versions, the channel and the step that failed.
-2. In a thread, run `/support preview`. If you need a copy, `/support` saves a local JSON report. Without a thread, `node.exe $launcher --support` produces a smaller runtime-only report.
+1. Try reproducing the behavior in a disposable folder. Record the bridge, Desktop and T3 Code versions, the channel and the step that failed. Include the Node.js version or “Included in ZCode” as shown by Setup.
+2. In a thread, run `/support preview`. If you need a copy, `/support` saves a local JSON report. Without a thread, use the matching command above with `--support` for a smaller runtime report.
 3. Review any information you plan to share. Include only relevant, safe details in a [public report](https://github.com/ExtraHighEffort-Labs/zcode-acp/issues/new/choose). Never post raw logs, private file paths, account information or credentials. Use [private reporting guidance](SECURITY.md#report-a-security-concern) for a suspected vulnerability.
 
 ### T3 Code shows Needs attention
