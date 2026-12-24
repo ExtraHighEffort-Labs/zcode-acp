@@ -4,9 +4,13 @@
 
 Use your **Z.ai Individual Coding Plan** in T3 Code on Windows x64. ZCode Desktop runs the coding agent. This local adapter connects it to T3 Code through the Agent Client Protocol (ACP). Z.ai runs the models remotely.
 
+Manage a team of coding agents in T3 Code. Set request budgets, pause runaway loops and restore files from checkpoints. On a [verified runtime](#compatibility), assign work in parallel and run project checks after edits. [Try the budget demo](https://extrahigheffort-labs.github.io/zcode-acp/#demo) without signing in.
+
 **[Get Windows Setup on GitHub Releases](https://github.com/ExtraHighEffort-Labs/zcode-acp/releases/latest)** · [Install](#install) · [Compatibility](#compatibility) · [Updates](#updates-and-rollback) · [Help and FAQ](HELP.md) · [Privacy](SECURITY.md) · [Release notes](CHANGELOG.md)
 
-This guide covers **v0.1.4**. Check the release tag before downloading. If a different version is listed, use its matching files and instructions. Setup is **unsigned**. Verify your download before running it.
+**New in v0.1.4** · Setup can use ZCode Desktop’s own runtime. ZCode loads while you type your first prompt. Before updating Desktop, [save a verified runtime](#compatibility) to keep advanced controls available.
+
+Check the release tag before downloading. If a different version is listed, use its matching files and instructions. Setup is **unsigned**. [Verify your download](#verify-your-download) before running it.
 
 > Z.ai [lists ZCode](https://docs.z.ai/devpack/tool/others) as supported. Coverage of this independent editor integration is unconfirmed. Review [plan terms](https://docs.z.ai/legal-agreement/subscription-terms) and check with Z.ai if unsure. Unsupported use can restrict plan benefits. Model requests use your plan allowance.
 
@@ -15,7 +19,7 @@ This guide covers **v0.1.4**. Check the release tag before downloading. If a dif
 | Release asset | Purpose |
 | --- | --- |
 | **`zcode-acp-0.1.4-win32-x64-Setup.exe`** | Recommended guided installer. It checks prerequisites and shows the one or two values to copy. |
-| `zcode-acp-0.1.4-win32-x64.zip` | [Manual installation](#manual-installation) of the compiled adapter and runtime packages. |
+| `zcode-acp-0.1.4-win32-x64.zip` | [Manual installation](#manual-installation) of the compiled adapter. Requires Node.js 24+ x64. |
 | Matching `.sha256` file | Save the checksum for the exact Setup or ZIP you chose. |
 | GitHub’s generated **Source code** ZIP or tar.gz | Archives of public documentation, artwork and notices. Neither installs the bridge. |
 
@@ -47,9 +51,9 @@ Stop on any error. Compare against the hash on the release page. A checksum test
 
 Open the verified Setup file. It checks the runtime, Desktop and sign-in locally. **Verify online** is optional and contacts Z.ai to check plan access and allowance. Choose **Stable**, review the automatic update option and click **Install ZCode ACP**.
 
-![ZCode ACP Setup showing the three local checks, channel selector and update option](assets/launch/setup.png)
+![ZCode ACP 0.1.4 Setup with Node.js included in ZCode, Desktop compatible and Stable selected](assets/launch/setup.png)
 
-*Captured with a synthetic test profile. The sign-in check is local.*
+*Captured with a synthetic test profile. “Included in ZCode” means Setup can use Desktop’s runtime. The sign-in check is local.*
 
 Keep the last screen open for its copy buttons. It shows a **Command** and an **Argument**, or only a **Command** when it uses the runtime inside ZCode Desktop.
 
@@ -143,7 +147,7 @@ Rollback needs a previous build in that channel. It pauses automatic updates and
 
 ## Troubleshooting and feedback
 
-If v0.1.3 reported a missing catalog or a missing sign-in on a new PC, use this version. If Desktop is missing, install it for the current user and try again. A first install has no rollback target. Check a working installation with `node.exe $launcher --doctor`. Use `/support preview` to inspect a local report before sharing anything.
+If v0.1.3 reported a missing catalog or a missing sign-in on a new PC, use this version. If Desktop is missing, install it for the current user and try again. A first install has no rollback target. Use the [local checks for your launcher](HELP.md#before-opening-a-thread). Use `/support preview` to inspect a local report before sharing anything.
 
 See [troubleshooting](HELP.md) first. For ordinary problems, use the [public issue forms](https://github.com/ExtraHighEffort-Labs/zcode-acp/issues/new/choose). Keep secrets out of public issues. [Report vulnerabilities privately](SECURITY.md#report-a-security-concern).
 
