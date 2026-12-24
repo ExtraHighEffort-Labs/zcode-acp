@@ -13,18 +13,19 @@ node.exe $launcher --doctor
 node.exe $launcher --compatibility
 ```
 
-If you installed Development, replace `stable` with `development`. If Node is missing from your PATH, use the absolute path from Setup with the PowerShell call operator, for example `& "C:\Program Files\nodejs\node.exe" $launcher --doctor`.
+If you installed Development, replace `stable` with `development`. If Setup showed only a **Command**, set `$launcher = "$HOME\.zcode-acp\installs\stable\zcode-acp.exe"` and replace `node.exe $launcher` with `& $launcher`. If Node is installed but missing from your PATH, use the absolute path from Setup with the PowerShell call operator, for example `& "C:\Program Files\nodejs\node.exe" $launcher --doctor`.
 
 ## Troubleshooting
 
 | Symptom | Next step |
 | --- | --- |
-| Windows reports an unknown publisher | v0.1.3 is unsigned. [Compare the SHA-256 hash](README.md#verify-your-download). Stop if your policy requires a signature or you do not trust the download. |
-| Setup cannot find Node or rejects its version | Install x64 Node.js 24 or later. Run `node.exe -p "process.version + ' ' + process.arch"`. Choose the correct `node.exe` in Setup and select **Check again**. |
+| Windows reports an unknown publisher | v0.1.4 is unsigned. [Compare the SHA-256 hash](README.md#verify-your-download). Stop if your policy requires a signature or you do not trust the download. |
+| Setup asks for Node.js | Setup normally uses the runtime inside ZCode Desktop when Node.js is absent. If this Desktop cannot provide it, install x64 Node.js 24 or later. Run `node.exe -p "process.version + ' ' + process.arch"`. Choose the correct `node.exe` in Setup and select **Check again**. |
+| v0.1.3 reported a missing model catalog or sign-in on a new PC | Install v0.1.4. Earlier versions looked in the wrong folder for official Desktop packages and expected a setting that a first Desktop 4.2 installation does not have. |
 | Setup cannot find ZCode Desktop | Install Desktop under the current Windows user, open it and sign in. The bridge needs the bundled CLI and model catalog. A separate CLI installation is insufficient. |
-| Setup cannot verify sign-in | In Desktop, select Z.ai, the Individual Coding Plan and OAuth. Recheck with `--doctor`. **Verify online** makes a separate request to Z.ai. Never paste an API key into T3 to fix a login error. |
-| T3 cannot launch the provider | Check that T3 runs under the same user. Run `node.exe $launcher --print-config`. Use the executable path, then the launcher path as one separate argument. A path containing spaces stays in one field. |
-| Desktop says 4.2.0 but the bridge reports limited mode | The bridge checks the bundled CLI fingerprint. Run `/compatibility`. Keep standard approval prompts and review interrupted work by hand. Share the version and status in a compatibility report. |
+| Setup cannot verify sign-in | In Desktop, select Z.ai, the Individual Coding Plan and OAuth. Setup checks only a Z.ai sign-in. See the [BigModel preview](README.md#bigmodel-preview) for that account. Recheck with `--doctor`. **Verify online** makes a separate request to Z.ai. Never paste an API key into T3 to fix a login error. |
+| T3 cannot launch the provider | Check that T3 runs under the same user. Run `node.exe $launcher --print-config`. Use the executable path, then the launcher path as one separate argument if one is printed. A path containing spaces stays in one field. |
+| Desktop says 4.2.0 but the bridge reports limited mode | The bridge checks the bundled CLI fingerprint. Run `/compatibility`. Keep standard approval prompts and review interrupted work by hand. After a Desktop update, a copy saved by v0.1.4 can keep the full controls. See [compatibility](README.md#compatibility). Share the version and status in a compatibility report. |
 | A model is missing | Compare `--doctor` with the [supported list](README.md#compatibility). The bridge only offers permitted models present in the installed catalog. |
 | A request is blocked | Run `/budget` to check the local balance. Run `/quota` to check Z.ai online. If provider allowance is exhausted, wait for the provider’s reset. Raising a local limit cannot restore plan allowance. |
 | I expected to see an approval | Stop if needed and inspect the working tree. Check [T3 thread permissions](https://github.com/pingdotgg/t3code/blob/main/docs/user/permission-modes.md) and the agent’s own mode. Choose **Supervised** in T3 and **Ask before changes** in the bridge. Some read operations can still proceed. |
@@ -38,9 +39,9 @@ If you installed Development, replace `stable` with `development`. If Node is mi
 
 ## First install warning
 
-Version 0.1.3 checks for Desktop before installing. Resolve the prerequisite shown, then run Setup again. If you are using the ZIP, extract a fresh copy to a short, writable path before retrying.
+Setup checks for Desktop before installing. Resolve the prerequisite shown, then run Setup again. If you are using the ZIP, extract a fresh copy to a short, writable path before retrying.
 
-In v0.1.2, a failed manual ZIP install can say “Restored the previous installation” even on a new machine. For example, if ZCode Desktop is missing, the startup check fails. On a first install there is no previous launcher to restore. Verify that Desktop is installed for this user and that x64 Node.js 24 or newer is available. Open PowerShell in the [extracted folder](README.md#manual-installation) containing `install.mjs`. Run `node.exe .\install.mjs stable` again, then confirm the installed launcher responds to `--version` before adding it to T3.
+In v0.1.2, a failed manual ZIP install can say “Restored the previous installation” even on a new machine. For example, if ZCode Desktop is missing, the startup check fails. On a first install there is no previous launcher to restore. Verify that Desktop is installed for this user. The manual ZIP also needs x64 Node.js 24 or newer. Open PowerShell in the [extracted folder](README.md#manual-installation) containing `install.mjs`. Run `node.exe .\install.mjs stable` again, then confirm the installed launcher responds to `--version` before adding it to T3.
 
 ## FAQ
 
@@ -72,7 +73,7 @@ This is a distribution repository. GitHub’s source archives contain the public
 
 Stop active work and remove the local provider instance in T3 Code. For a reversible removal, close T3 Code. In File Explorer, move just the Stable installation folder to a backup location. Its path is `%USERPROFILE%\.zcode-acp\installs\stable`. This moves the Stable builds and rollback selection together. The Development channel has its own `installs\development` folder.
 
-Preserve `%USERPROFILE%\.zcode-acp\individual` and `individual-development` for your settings and conversation data. Keep backups before making changes. To erase profile records as well, review [local data removal](SECURITY.md#remove-local-data). Leave ZCode Desktop’s own folders alone. Each app manages its own history.
+Preserve `%USERPROFILE%\.zcode-acp\individual` and `individual-development` (and `bigmodel-individual` if you used that preview) for your settings and conversation data. Keep backups before making changes. To erase profile records as well, review [local data removal](SECURITY.md#remove-local-data). Leave ZCode Desktop’s own folders alone. Each app manages its own history.
 
 ## Report a problem
 

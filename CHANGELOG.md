@@ -1,5 +1,24 @@
 # ZCode ACP releases
 
+## 0.1.4
+
+[Install and verify](README.md#install) · [Upgrade or roll back](README.md#updates-and-rollback) · [Compatibility](README.md#compatibility) · [Private security reporting](SECURITY.md#report-a-security-concern)
+
+**Fixed**
+
+- Install on a PC with a standard ZCode Desktop. Earlier versions looked for the model catalog in a folder that official Desktop packages do not use.
+- Accept the Z.ai sign-in of a first ZCode Desktop 4.2 installation. Earlier versions expected a setting that only upgraded installations have.
+- Let ZCode’s bundled plugins start. They failed under the advanced controls in earlier versions. Running them uses more memory.
+
+**Added**
+
+- Run without a separate Node.js. Setup uses the runtime inside ZCode Desktop when Node.js is absent. Existing configurations keep working.
+- Keep the advanced controls after a Desktop update, using a private copy of the verified ZCode runtime (about 140 MB). The copy is made while Desktop 4.2.0 is installed.
+- Start ZCode in the background when a conversation opens and cache its compiled code, so the first reply starts sooner.
+- Preview the BigModel Individual Coding Plan with `--plan=bigmodel`. Z.ai stays the default. This has not been confirmed with a live BigModel account.
+
+The Windows x64 installer is unsigned, and releases carry no separate publisher signature. Download the matching SHA-256 file and compare the hash. Upgrade in the same channel and restart the provider. Existing launcher paths stay the same. Desktop 4.2.1 is not verified yet and runs in limited mode unless this version saved a copy of 4.2.0 first.
+
 ## 0.1.3
 
 [Install and verify](README.md#install) · [Upgrade or roll back](README.md#updates-and-rollback) · [Compatibility](README.md#compatibility) · [Private security reporting](SECURITY.md#report-a-security-concern)

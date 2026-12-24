@@ -6,7 +6,7 @@ Use your **Z.ai Individual Coding Plan** in T3 Code on Windows x64. ZCode Deskto
 
 **[Get Windows Setup on GitHub Releases](https://github.com/ExtraHighEffort-Labs/zcode-acp/releases/latest)** · [Install](#install) · [Compatibility](#compatibility) · [Updates](#updates-and-rollback) · [Help and FAQ](HELP.md) · [Privacy](SECURITY.md) · [Release notes](CHANGELOG.md)
 
-This guide covers **v0.1.3**. Check the release tag before downloading. If a different version is listed, use its matching files and instructions. Setup is **unsigned**. Verify your download before running it.
+This guide covers **v0.1.4**. Check the release tag before downloading. If a different version is listed, use its matching files and instructions. Setup is **unsigned**. Verify your download before running it.
 
 > Z.ai [lists ZCode](https://docs.z.ai/devpack/tool/others) as supported. Coverage of this independent editor integration is unconfirmed. Review [plan terms](https://docs.z.ai/legal-agreement/subscription-terms) and check with Z.ai if unsure. Unsupported use can restrict plan benefits. Model requests use your plan allowance.
 
@@ -14,8 +14,8 @@ This guide covers **v0.1.3**. Check the release tag before downloading. If a dif
 
 | Release asset | Purpose |
 | --- | --- |
-| **`zcode-acp-0.1.3-win32-x64-Setup.exe`** | Recommended guided installer. It checks prerequisites and shows two values to copy. |
-| `zcode-acp-0.1.3-win32-x64.zip` | [Manual installation](#manual-installation) of the compiled adapter and runtime packages. |
+| **`zcode-acp-0.1.4-win32-x64-Setup.exe`** | Recommended guided installer. It checks prerequisites and shows the one or two values to copy. |
+| `zcode-acp-0.1.4-win32-x64.zip` | [Manual installation](#manual-installation) of the compiled adapter and runtime packages. |
 | Matching `.sha256` file | Save the checksum for the exact Setup or ZIP you chose. |
 | GitHub’s generated **Source code** ZIP or tar.gz | Archives of public documentation, artwork and notices. Neither installs the bridge. |
 
@@ -23,15 +23,15 @@ This guide covers **v0.1.3**. Check the release tag before downloading. If a dif
 
 ### 1. Prepare your PC
 
-Install [Node.js 24 or later](https://nodejs.org/en/download) for Windows x64, [ZCode Desktop](https://zcode.z.ai/en) and [T3 Code](https://github.com/pingdotgg/t3code) under the same Windows account. Run T3 Code locally on that PC. In Desktop, sign in to Z.ai through OAuth and select **Individual Coding Plan**.
+Install [ZCode Desktop](https://zcode.z.ai/en) and [T3 Code](https://github.com/pingdotgg/t3code) under the same Windows account. A separate [Node.js](https://nodejs.org/en/download) is optional. Setup uses Node.js 24 or later (x64) if it finds it in the default folders, and otherwise the runtime inside ZCode Desktop. Run T3 Code locally on that PC. In Desktop, sign in to Z.ai through OAuth and select **Individual Coding Plan**.
 
 ### Verify your download
 
-Save Setup and its `.sha256` file together. Open PowerShell there. For the ZIP, replace the file assignment with `$file = "zcode-acp-0.1.3-win32-x64.zip"`. Run the entire block.
+Save Setup and its `.sha256` file together. Open PowerShell there. For the ZIP, replace the file assignment with `$file = "zcode-acp-0.1.4-win32-x64.zip"`. Run the entire block.
 
 ```powershell
 & {
-  $file = "zcode-acp-0.1.3-win32-x64-Setup.exe"
+  $file = "zcode-acp-0.1.4-win32-x64-Setup.exe"
   $expected = (Get-Content -LiteralPath "$file.sha256" -Raw -ErrorAction Stop).Trim().Split(" ")[0]
   $actual = (Get-FileHash -LiteralPath $file -Algorithm SHA256 -ErrorAction Stop).Hash
   if ($expected -notmatch '^[0-9a-f]{64}$' -or $actual -ne $expected) {
@@ -45,13 +45,13 @@ Stop on any error. Compare against the hash on the release page. A checksum test
 
 ### 2. Run Setup
 
-Open the verified Setup file. It checks Node, Desktop and sign-in locally. **Verify online** is optional and contacts Z.ai to check plan access and allowance. Choose **Stable**, review the automatic update option and click **Install ZCode ACP**.
+Open the verified Setup file. It checks the runtime, Desktop and sign-in locally. **Verify online** is optional and contacts Z.ai to check plan access and allowance. Choose **Stable**, review the automatic update option and click **Install ZCode ACP**.
 
 ![ZCode ACP Setup showing the three local checks, channel selector and update option](assets/launch/setup.png)
 
 *Captured with a synthetic test profile. The sign-in check is local.*
 
-Keep the last screen open for the **Command** and **Argument** copy buttons.
+Keep the last screen open for its copy buttons. It shows a **Command** and an **Argument**, or only a **Command** when it uses the runtime inside ZCode Desktop.
 
 ### 3. Add the provider to T3 Code
 
@@ -59,8 +59,8 @@ Open **Settings → Providers → Add provider → Show more → Local ACP comma
 
 | T3 Code field | What to enter |
 | --- | --- |
-| **Executable** | Paste Setup’s **Command**, the full path to `node.exe`. |
-| **Arguments → Add argument** | Paste the entire **Argument** path to `launch.mjs` as **one row**. Keep spaces. Leave out quotes and shell variables. |
+| **Executable** | Paste Setup’s **Command**, the full path to `node.exe` or `zcode-acp.exe`. |
+| **Arguments → Add argument** | If Setup shows an **Argument**, paste the entire path to `launch.mjs` as **one row**. Otherwise leave this empty. Keep spaces. Leave out quotes and shell variables. |
 | **Variables** (environment) | Leave empty. Never paste credentials or API keys. |
 
 Choose **Next**, set **Label** to **ZCode ACP** and select **Add instance**.
@@ -79,25 +79,40 @@ Run `/compatibility` and `/diagnose` separately. Check the runtime, sign-in and 
 
 ## Compatibility
 
-| Component | v0.1.3 |
+| Component | v0.1.4 |
 | --- | --- |
-| Windows | x64, per-user installation and x64 Node.js 24 or later. |
-| ZCode Desktop | Advanced controls require the exact verified Windows x64 **4.2.0** CLI build. Version number alone is insufficient. |
+| Windows | x64, per-user installation. Node.js 24 or later (x64) is optional. |
+| ZCode Desktop | Advanced controls require the exact verified Windows x64 **4.2.0** CLI build. Version number alone is insufficient. Desktop 4.2.1 is not verified yet. |
+| After a Desktop update | Open a conversation with this version on the verified build and leave it open for about a minute. It then saves a private copy (about 140 MB, with just over 1 GB free) and can keep using it. Each channel and plan saves its own. Without a copy, for example if Desktop updated before you installed v0.1.4, it runs in limited mode. |
 | Other Desktop builds | A recognized catalog may permit **limited mode**. Advanced worker controls, automatic verification and replay protection are unavailable. Background work may use additional requests. An unrecognized catalog can block startup. |
-| Account | Desktop OAuth and an eligible individual plan. The bridge recognizes Lite, Pro and Max quota responses. Generation requires verifiable entitlement and available allowance. |
+| Account | Desktop OAuth and an eligible Z.ai individual plan. [BigModel](#bigmodel-preview) is an unconfirmed preview. The bridge recognizes Lite, Pro and Max quota responses. Generation requires verifiable entitlement and available allowance. |
 | Models | GLM-5.4, GLM-5.3 and GLM-5.3-Flash, subject to Desktop’s catalog and plan access. |
 | T3 Code | Local ACP command. Supports ACP v1 and v2 preview initialization. Client features vary by version. |
 
-Rerun `/compatibility` after Desktop updates. Only pin project notes you can send to Z.ai. Applying notes to prompts requires a verified runtime.
+Rerun `/compatibility` after Desktop updates. `/compatibility installed` uses only Desktop’s own runtime and stops saving a copy. `/compatibility auto` turns both back on. Restart the provider afterwards. If a newer Desktop runtime upgrades a conversation database, the saved copy cannot open it.
+
+ZCode starts in the background when you open a conversation, so it can load while you type. No plan check or model request is made until you use the conversation. An opened but unused conversation can hold about 0.4 GB of memory.
+
+Only pin project notes you can send to Z.ai. Applying notes to prompts requires a verified runtime.
+
+## BigModel preview
+
+Z.ai is the default. This release can also use the **BigModel Individual Coding Plan** as a separate provider. It has **not been confirmed with a live BigModel account**.
+
+1. Install the adapter first. Setup checks only a Z.ai sign-in and will not install while Desktop is signed in to BigModel. Run Setup while signed in to Z.ai, or use the [manual installation](#manual-installation).
+2. Sign in to BigModel in ZCode Desktop and select its Individual Coding Plan. Check it with `node.exe $launcher --plan=bigmodel --check-plan`, using `$launcher` from [Updates](#updates-and-rollback). This generates nothing.
+3. In T3 Code, add a second Local ACP command with the same values and one extra argument row, `--plan=bigmodel`.
+
+Only the provider that matches the account signed in and selected in ZCode Desktop works. While Desktop is on BigModel, the Z.ai provider reports a sign-in error, and the reverse. Prompts and code from the BigModel provider go to `open.bigmodel.cn`. It has its own conversations and budgets, and it never switches to or falls back on Z.ai. Team, Start, off-peak and highspeed plans and API keys are not supported.
 
 ## Manual installation
 
-Verify the Windows ZIP with its own checksum. In a fresh folder containing the ZIP, run this block in PowerShell.
+This route needs Node.js 24 or later. Verify the Windows ZIP with its own checksum. In a fresh folder containing the ZIP, run this block in PowerShell.
 
 ```powershell
 & {
-  Expand-Archive -LiteralPath "zcode-acp-0.1.3-win32-x64.zip" -DestinationPath . -ErrorAction Stop
-  node.exe ".\zcode-acp-0.1.3-win32-x64\install.mjs" stable
+  Expand-Archive -LiteralPath "zcode-acp-0.1.4-win32-x64.zip" -DestinationPath . -ErrorAction Stop
+  node.exe ".\zcode-acp-0.1.4-win32-x64\install.mjs" stable
 }
 ```
 
@@ -105,11 +120,11 @@ Use `commandPath` as **Executable** and the single `commandArgs` value as the ar
 
 ## Updates and rollback
 
-If upgrading from v0.1.2, run the verified new Setup or ZIP installer for the same channel. Keep your profile folders. You can also use the existing launcher to fetch a newer published stable release. If the v0.1.2 updater cannot extract an archive in a temporary folder with non-ASCII characters, run the verified new Setup manually for the same channel. Upgrade v0.1.1 manually once. Restart the provider and check `--version` after updating.
+To upgrade, run the verified new Setup or ZIP installer for the same channel, or use the existing launcher to fetch the newer stable release. Keep your profile folders. The command in T3 Code stays the same. If the v0.1.2 updater cannot extract an archive in a temporary folder with non-ASCII characters, run the verified new Setup manually for the same channel. Upgrade v0.1.1 manually once. Restart the provider and check `--version` after updating.
 
-Automatic updates are opt-in. At provider startup, the launcher can check GitHub at most once per day per channel. It verifies the release files and checks ACP startup before accepting an update. A failed startup check leaves the previous selection available. Stable and Development have separate histories but share the Desktop account and allowance.
+Automatic updates are opt-in. At provider startup, the launcher can check GitHub at most once per day per channel. It verifies the release files and checks ACP startup before accepting an update. A failed startup check leaves the previous selection available. Releases have no separate publisher signature, so the updater relies on the hashes GitHub publishes. Stable and Development have separate histories but share the Desktop account and allowance.
 
-Set this PowerShell variable first. Replace `stable` with `development` for a second installation.
+Set this PowerShell variable first. Replace `stable` with `development` for a second installation. If Setup showed only a **Command**, set `$launcher = "$HOME\.zcode-acp\installs\stable\zcode-acp.exe"` and replace `node.exe $launcher` with `& $launcher` in each command.
 
 ```powershell
 $launcher = "$HOME\.zcode-acp\installs\stable\launch.mjs"
@@ -124,11 +139,11 @@ $launcher = "$HOME\.zcode-acp\installs\stable\launch.mjs"
 | Disable automatic updates | `node.exe $launcher --auto-update off` |
 | Return to the previous installed build | `node.exe $launcher --rollback` |
 
-Rollback needs a previous build in that channel. It pauses automatic updates and switches code only. It cannot undo edits or restore a database. See [removal and local data](SECURITY.md#remove-local-data).
+Rollback needs a previous build in that channel. It pauses automatic updates and switches code only. It cannot undo edits or restore a database. Versions before v0.1.4 need Node.js 24 or later and do not support BigModel, so a `--plan=bigmodel` provider stops working after such a rollback. See [removal and local data](SECURITY.md#remove-local-data).
 
 ## Troubleshooting and feedback
 
-If Desktop is missing, install it for the current user and try again. A first install has no rollback target. Check a working installation with `node.exe $launcher --doctor`. Use `/support preview` to inspect a local report before sharing anything.
+If v0.1.3 reported a missing catalog or a missing sign-in on a new PC, use this version. If Desktop is missing, install it for the current user and try again. A first install has no rollback target. Check a working installation with `node.exe $launcher --doctor`. Use `/support preview` to inspect a local report before sharing anything.
 
 See [troubleshooting](HELP.md) first. For ordinary problems, use the [public issue forms](https://github.com/ExtraHighEffort-Labs/zcode-acp/issues/new/choose). Keep secrets out of public issues. [Report vulnerabilities privately](SECURITY.md#report-a-security-concern).
 
